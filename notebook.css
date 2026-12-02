@@ -1126,3 +1126,18 @@ article.card.pc{ border-color: rgba(43,46,36,.72) !important; }
   .nb-deck{ margin-bottom: 6px; }
   .nb-recipe{ margin-top: 6px; }
 }
+
+/* ---- big screens: the page and the tablet grow together, so they fill the screen ---------- */
+@media (min-width: 1680px) and (min-height: 860px){ html.nb{ --nb-z: 1.15; } }
+@media (min-width: 1900px) and (min-height: 980px){ html.nb{ --nb-z: 1.3; } }
+@media (min-width: 2200px) and (min-height: 1150px){ html.nb{ --nb-z: 1.5; } }
+@media (min-width: 2500px) and (min-height: 1300px){ html.nb{ --nb-z: 1.65; } }
+@media (min-width: 1680px) and (min-height: 860px){
+  html.nb{
+    zoom: var(--nb-z);
+    /* zoom also scales vw and vh, so the tablet's sizes are divided back out */
+    --nb-tab-w: min(400px, calc(29vw / var(--nb-z)));
+    --nb-tab-h: min(calc(100vh / var(--nb-z) - 100px), 760px);
+    --nb-tab-top: max(78px, calc(50vh / var(--nb-z) - var(--nb-tab-h) / 2));
+  }
+}
